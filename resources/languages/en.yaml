@@ -5,5 +5,10 @@ game:
     load: "Load"
     settings: "Settings"
     leave: "Leave"
+    slot:
+      slot_1: "save 1"
+      slot_2: "save 2"
+      slot_3: "save 3"
+    return: "Return"
   confirmation_message: "Confirm?"
 

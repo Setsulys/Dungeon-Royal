@@ -1,11 +1,9 @@
 import pygame
 from pygame.surface import SurfaceType
 
-
-
-
 from managers import TextMainButton
-from config import HEIGHT_SIZE
+from config import HEIGHT_SIZE, CONTEXT
+from screens import screen
 
 
 def create_centered_chained_buttons(screen:SurfaceType,window_width:int,buttons:list[TextMainButton]):
@@ -25,3 +23,15 @@ def create_centered_chained_buttons(screen:SurfaceType,window_width:int,buttons:
         rect.centerx = screen_rect.centerx
         list_rects.append(rect)
     return list(zip(list_rects,buttons))
+
+
+def draw_buttons(screen:SurfaceType, list_rec_buttons:list[tuple[pygame.Rect,TextMainButton]], police:pygame.font.Font):
+    for rect,text in list_rec_buttons:
+        text_surface = police.render(CONTEXT.read(text), True, (255, 255, 255))
+        text_rect = text_surface.get_rect()
+        text_rect.center = rect.center
+        pygame.draw.rect(screen,(0,128,255),rect,border_radius=5)
+        screen.blit(text_surface, text_rect)
+
+def draw_black_screen(screen):
+    screen.fill((0,0,0))

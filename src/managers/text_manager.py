@@ -22,6 +22,10 @@ class TextMainButton(Enum):
     LOAD = "game:main:load"
     SETTING = "game:main:settings"
     LEAVE = "game:main:leave"
+    SLOT1 = "game:main:slot:slot_1"
+    SLOT2 = "game:main:slot:slot_2"
+    SLOT3 = "game:main:slot:slot_3"
+    RETURN = "game:main:return"
 
 class TextManager:
         def __init__(self,language:TextLanguage= TextLanguage.EN):

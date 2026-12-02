@@ -1,5 +1,11 @@
 from abc import ABC,abstractmethod
 
+from enum import Enum
+class Screen_names(Enum):
+    MAIN_MENU = "menu"
+    GAME = "game"
+    LOAD = "load"
+    SETTING = "setting"
 
 class Screen(ABC):
 

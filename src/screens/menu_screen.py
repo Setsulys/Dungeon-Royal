@@ -1,13 +1,16 @@
 import pygame
+from pygame.event import Event
 from pygame.surface import SurfaceType
 
 from managers import read_image, ImageManager,TextMainButton
 from screens import Screen
+from screens.handler import menu_handler
 from tools import create_centered_chained_buttons
 
-from config import CONTEXT,FONT_SIZE,FONT_TYPE
+from config import FONT_SIZE,FONT_TYPE
 
-
+from screens import Screen_names
+from tools.draws import draw_buttons, draw_black_screen
 
 
 class MenuScreen(Screen):
@@ -31,15 +34,18 @@ class MenuScreen(Screen):
             buttons
         )
 
-    def handle_events(self,events):
+    def handle_events(self,events:list[Event]):
         for event in events:
-            button = main_menu_handler(self.buttons,event)
+            button = menu_handler(self.buttons,event)
 
             if button == TextMainButton.NEW_GAME:
-                self.game.change_screen("game")
+                self.game.change_screen(Screen_names.GAME)
+                return
+            elif button == TextMainButton.LOAD:
+                self.game.change_screen(Screen_names.LOAD)
                 return
             elif button == TextMainButton.SETTING:
-                self.game.change_screen("settings")
+                self.game.change_screen(Screen_names.SETTING)
                 return
             elif button == TextMainButton.LEAVE:
                 self.game.running = False
@@ -49,21 +55,9 @@ class MenuScreen(Screen):
         pass
 
     def draw(self,screen):
+        draw_black_screen(screen)
         read_image(screen, ImageManager.Player,(0,0))
         draw_buttons(screen,self.buttons,self.police)
 
-def main_menu_handler(buttons_position:list[tuple[pygame.Rect,TextMainButton]], event: pygame.event.Event):
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        for rect,button_name in buttons_position:
-            if rect.collidepoint(event.pos):
-                return button_name
-    return None
 
-def draw_buttons(screen:SurfaceType, list_rec_buttons:list[tuple[pygame.Rect,TextMainButton]], police:pygame.font.Font):
-    for rect,text in list_rec_buttons:
-        text_surface = police.render(CONTEXT.read(text), True, (255, 255, 255))
-        text_rect = text_surface.get_rect()
-        text_rect.center = rect.center
-        pygame.draw.rect(screen,(0,128,255),rect,border_radius=5)
-        screen.blit(text_surface, text_rect)
 

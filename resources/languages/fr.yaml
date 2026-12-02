@@ -5,5 +5,10 @@ game:
     load: "Charger"
     settings: "Parametres"
     leave: "Quitter"
+    slot:
+      slot_1: "Sauvegarde 1"
+      slot_2: "Sauvegarde 2"
+      slot_3: "Sauvegarde 3"
+    return: "Retour"
   confirmation_message: "Confirmer?"
 

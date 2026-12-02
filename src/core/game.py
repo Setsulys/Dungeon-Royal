@@ -1,15 +1,8 @@
 import pygame
-from screens import MenuScreen,GameScreen,SettingsScreen
+from screens import MenuScreen,GameScreen,SettingsScreen,LoadScreen
 
 from config import HEIGHT_SIZE,WindowsSize,icon_and_title
-
-from enum import Enum
-
-class Screen_names(Enum):
-    MAIN_MENU = "menu"
-    GAME = "game"
-    LOAD = "load"
-    SETTING = "setting"
+from screens import Screen_names
 
 
 class Game:
@@ -29,13 +22,13 @@ class Game:
         self.running = True
 
         self.screens = {
-            "menu": MenuScreen(self),
-            "game": GameScreen(),
-            # "load": LoadScreen(self),
-            "settings": SettingsScreen()
+            Screen_names.MAIN_MENU: MenuScreen(self),
+            Screen_names.GAME: GameScreen(),
+            Screen_names.LOAD: LoadScreen(self),
+            Screen_names.SETTING: SettingsScreen()
         }
 
-        self.current_screen = self.screens["menu"]
+        self.current_screen = self.screens[Screen_names.MAIN_MENU]
 
     def change_screen(self,screen_name):
         if screen_name not in self.screens:
