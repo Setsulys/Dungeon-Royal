@@ -25,7 +25,7 @@ class Game:
             Screen_names.MAIN_MENU: MenuScreen(self),
             Screen_names.GAME: GameScreen(),
             Screen_names.LOAD: LoadScreen(self),
-            Screen_names.SETTING: SettingsScreen()
+            Screen_names.SETTING: SettingsScreen(self)
         }
 
         self.current_screen = self.screens[Screen_names.MAIN_MENU]

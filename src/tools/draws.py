@@ -1,28 +1,67 @@
 import pygame
 from pygame.surface import SurfaceType
+from enum import Enum,auto
 
 from managers import TextMainButton
 from config import HEIGHT_SIZE, CONTEXT
-from screens import screen
 
+class Orientation(Enum):
+    VERTICAL = auto()
+    HORIZONTAL = auto()
 
-def create_centered_chained_buttons(screen:SurfaceType,window_width:int,buttons:list[TextMainButton]):
+def create_centered_chained_buttons(
+        screen:SurfaceType,
+        window_width:int,
+        orientation:Orientation,
+        buttons,
+        width_modifier:float=1.0,
+        height_modifier:float=1.0
+):
 
-    button_width= window_width /10
-    button_height = HEIGHT_SIZE / 10
-    spacing = window_width/100
+    button_width,button_height = window_width /10, HEIGHT_SIZE / 10
+    button_width_m,button_height_m = button_width*width_modifier, button_height*height_modifier
+    spacing = window_width/100 + width_modifier
     screen_rect = screen.get_rect()
+    vertical_offset = (button_height - HEIGHT_SIZE / 10) //2
 
-    button_nb = len(buttons)
-    total_bloc_size = (button_nb * button_height) + ((button_nb-1)*spacing)
-    y_start = (HEIGHT_SIZE - total_bloc_size) // 2
-    list_rects=[]
-    for i in range(button_nb):
-        y_position = y_start + i * (button_height+spacing)
-        rect = pygame.Rect(0,y_position,button_width,button_height)
-        rect.centerx = screen_rect.centerx
-        list_rects.append(rect)
+    button_nb = len(buttons) - 1
+    list_rects = []
+
+    match orientation:
+        case Orientation.VERTICAL:
+            total_bloc_size = (button_nb * button_height_m) + ((button_nb - 1)*spacing)
+            start=(HEIGHT_SIZE - total_bloc_size)//2
+
+            for i in range(button_nb):
+                position = start + i * (button_height_m + spacing)
+                rect = pygame.Rect(0,position,button_width_m,button_height_m)
+                rect.centerx = screen_rect.centerx
+                list_rects.append(rect)
+
+        case Orientation.HORIZONTAL:
+            total_bloc_size = (button_nb * button_width_m) + ((button_nb - 1)*spacing)
+            start = (window_width - total_bloc_size)//2
+
+            for i in range(button_nb):
+                position = start + i * (button_width_m + spacing)
+                rect = pygame.Rect(position,0,button_width_m,button_height_m)
+                rect.centery = screen_rect.centery -vertical_offset
+                list_rects.append(rect)
+        case _:
+            raise Exception("Invalid orientation value")
+
+    return_rect = pygame.Rect(0,0,button_width,button_height)
+    return_rect.centerx = screen_rect.centerx
+    return_rect.bottom = screen_rect.bottom - spacing*2
+
+    list_rects.append(return_rect)
+
     return list(zip(list_rects,buttons))
+
+
+def toggle_button():
+
+    CONTEXT.current_language
 
 
 def draw_buttons(screen:SurfaceType, list_rec_buttons:list[tuple[pygame.Rect,TextMainButton]], police:pygame.font.Font):

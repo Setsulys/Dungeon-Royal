@@ -1,6 +1,5 @@
 import pygame
 from pygame.event import Event
-from pygame.surface import SurfaceType
 
 from managers import read_image, ImageManager,TextMainButton
 from screens import Screen
@@ -10,7 +9,7 @@ from tools import create_centered_chained_buttons
 from config import FONT_SIZE,FONT_TYPE
 
 from screens import Screen_names
-from tools.draws import draw_buttons, draw_black_screen
+from tools.draws import draw_buttons, draw_black_screen, Orientation
 
 
 class MenuScreen(Screen):
@@ -29,9 +28,12 @@ class MenuScreen(Screen):
         ]
 
         self.buttons = create_centered_chained_buttons(
-            game.screen,
-            game.window_size.width,
-            buttons
+            screen=game.screen,
+            window_width= game.window_size.width,
+            orientation = Orientation.VERTICAL,
+            buttons =buttons,
+            width_modifier= 4,
+            height_modifier= 1.5,
         )
 
     def handle_events(self,events:list[Event]):

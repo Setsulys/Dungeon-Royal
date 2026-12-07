@@ -27,6 +27,7 @@ class TextMainButton(Enum):
     SLOT3 = "game:main:slot:slot_3"
     RETURN = "game:main:return"
 
+
 class TextManager:
         def __init__(self,language:TextLanguage= TextLanguage.EN):
             self.language=language

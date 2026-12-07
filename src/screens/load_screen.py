@@ -1,5 +1,4 @@
 from abc import ABC
-from time import sleep
 
 import pygame.font
 from pygame.event import Event
@@ -9,7 +8,7 @@ from managers import TextMainButton,SAVES
 from screens import Screen, Screen_names
 from screens.handler import menu_handler
 from tools import create_centered_chained_buttons
-from tools.draws import draw_buttons, draw_black_screen
+from tools.draws import draw_buttons, draw_black_screen, Orientation
 
 
 class LoadScreen(Screen, ABC):
@@ -27,19 +26,22 @@ class LoadScreen(Screen, ABC):
         ]
 
         self.buttons = create_centered_chained_buttons(
-            game.screen,
-            game.window_size.width,
-            buttons
+            screen= game.screen,
+            window_width= game.window_size.width,
+            orientation = Orientation.HORIZONTAL,
+            buttons = buttons,
+            width_modifier= 3,
+            height_modifier= 6
         )
 
 
     def handle_events(self, events:list[Event]):
         for event in events:
             button = menu_handler(self.buttons,event)
-            if button == TextMainButton.RETURN:
-                self.game.change_screen(Screen_names.MAIN_MENU)
-                return
             match button:
+                case TextMainButton.RETURN:
+                    self.game.change_screen(Screen_names.MAIN_MENU)
+                    return
                 case TextMainButton.SLOT1:
                     print("slot 1")
                     #SAVES.load_game(self.game,1)
