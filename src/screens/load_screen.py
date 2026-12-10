@@ -3,7 +3,7 @@ from abc import ABC
 import pygame.font
 from pygame.event import Event
 
-from config import FONT_TYPE, FONT_SIZE
+from config import CONTEXT
 from managers import TextMainButton,SAVES
 from screens import Screen, Screen_names
 from screens.handler import menu_handler
@@ -15,7 +15,8 @@ class LoadScreen(Screen, ABC):
     def __init__(self,game):
         self.game = game
         self.police = pygame.font.SysFont(
-            FONT_TYPE, FONT_SIZE
+            CONTEXT.font.font_type,
+            CONTEXT.font.font_size
         )
 
         buttons=[
@@ -27,7 +28,6 @@ class LoadScreen(Screen, ABC):
 
         self.buttons = create_centered_chained_buttons(
             screen= game.screen,
-            window_width= game.window_size.width,
             orientation = Orientation.HORIZONTAL,
             buttons = buttons,
             width_modifier= 3,

@@ -1,7 +1,7 @@
 import pygame
 from screens import MenuScreen,GameScreen,SettingsScreen,LoadScreen
 
-from config import HEIGHT_SIZE,WindowsSize,icon_and_title
+from config import CONTEXT,icon_and_title
 from screens import Screen_names
 
 
@@ -10,10 +10,8 @@ class Game:
     def __init__(self):
         pygame.init()
 
-        self.window_size = WindowsSize(HEIGHT_SIZE)
-
         self.screen = pygame.display.set_mode(
-            self.window_size.get_point()
+            CONTEXT.windows.get_point()
         )
 
         icon_and_title()

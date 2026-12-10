@@ -3,26 +3,35 @@ from pygame.surface import SurfaceType
 from enum import Enum,auto
 
 from managers import TextMainButton
-from config import HEIGHT_SIZE, CONTEXT
+from config import CONTEXT
 
 class Orientation(Enum):
     VERTICAL = auto()
     HORIZONTAL = auto()
 
+# def create_setting_buttons(
+#         screen: SurfaceType,
+#
+# ):
+
+
 def create_centered_chained_buttons(
         screen:SurfaceType,
-        window_width:int,
         orientation:Orientation,
         buttons,
         width_modifier:float=1.0,
         height_modifier:float=1.0
 ):
 
-    button_width,button_height = window_width /10, HEIGHT_SIZE / 10
+    width = CONTEXT.windows.width
+    height = CONTEXT.windows.height
+
+
+    button_width,button_height = width /10, height / 10
     button_width_m,button_height_m = button_width*width_modifier, button_height*height_modifier
-    spacing = window_width/100 + width_modifier
+    spacing = width/100 + width_modifier
     screen_rect = screen.get_rect()
-    vertical_offset = (button_height - HEIGHT_SIZE / 10) //2
+    vertical_offset = (button_height - height / 10) //2
 
     button_nb = len(buttons) - 1
     list_rects = []
@@ -30,7 +39,7 @@ def create_centered_chained_buttons(
     match orientation:
         case Orientation.VERTICAL:
             total_bloc_size = (button_nb * button_height_m) + ((button_nb - 1)*spacing)
-            start=(HEIGHT_SIZE - total_bloc_size)//2
+            start=(height - total_bloc_size)//2
 
             for i in range(button_nb):
                 position = start + i * (button_height_m + spacing)
@@ -40,7 +49,7 @@ def create_centered_chained_buttons(
 
         case Orientation.HORIZONTAL:
             total_bloc_size = (button_nb * button_width_m) + ((button_nb - 1)*spacing)
-            start = (window_width - total_bloc_size)//2
+            start = (width - total_bloc_size)//2
 
             for i in range(button_nb):
                 position = start + i * (button_width_m + spacing)

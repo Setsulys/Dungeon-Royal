@@ -6,7 +6,7 @@ from screens import Screen
 from screens.handler import menu_handler
 from tools import create_centered_chained_buttons
 
-from config import FONT_SIZE,FONT_TYPE
+from config import CONTEXT
 
 from screens import Screen_names
 from tools.draws import draw_buttons, draw_black_screen, Orientation
@@ -16,8 +16,8 @@ class MenuScreen(Screen):
     def __init__(self,game):
         self.game = game
         self.police = pygame.font.SysFont(
-            FONT_TYPE,
-            FONT_SIZE
+            CONTEXT.font.font_type,
+            CONTEXT.font.font_size
         )
 
         buttons = [
@@ -29,7 +29,6 @@ class MenuScreen(Screen):
 
         self.buttons = create_centered_chained_buttons(
             screen=game.screen,
-            window_width= game.window_size.width,
             orientation = Orientation.VERTICAL,
             buttons =buttons,
             width_modifier= 4,

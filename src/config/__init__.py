@@ -1,5 +1,15 @@
+import pygame
+
 from config.game_context import GameContext
-from config.configuration import CONTEXT,HEIGHT_SIZE,FONT_SIZE,FONT_TYPE,WindowsSize,monitors_info,icon_and_title
+from managers import TextKey
+from managers import game_icon
+
+CONTEXT = GameContext()
+
+def icon_and_title():
+    pygame.display.set_caption(CONTEXT.read(TextKey.GAME_TITLE))
+    game_icon()
 
 __all__=["GameContext",
-         "CONTEXT","HEIGHT_SIZE","FONT_TYPE","FONT_SIZE","WindowsSize","monitors_info","icon_and_title"]
+         "CONTEXT",
+         "icon_and_title"]
